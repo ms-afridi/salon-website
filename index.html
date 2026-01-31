@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMIÈRE | Premium Hair & Beauty London</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary-dark: #2C2C2C; /* Deeper charcoal */
+            --accent-gold: #C1A57B; /* Muted luxury gold */
+            --accent-gold-light: #d4bba4;
+            --bg-off-white: #F9F9F9;
+            --white: #FFFFFF;
+            --text-grey: #555555;
+            --shadow-subtle: 0 10px 30px rgba(0,0,0,0.05);
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Lato', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { font-family: var(--font-body); color: var(--primary-dark); background-color: var(--bg-off-white); line-height: 1.7; overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; transition: 0.3s ease; }
+        ul { list-style: none; }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 700; letter-spacing: -0.5px; }
+        h1 { font-size: 3.5rem; line-height: 1.2; }
+        h2 { font-size: 2.5rem; text-align: center; margin-bottom: 0.5rem; color: var(--primary-dark); }
+        .section-subtitle { text-align: center; color: var(--accent-gold); text-transform: uppercase; letter-spacing: 2px; font-size: 0.85rem; font-weight: 700; margin-bottom: 4rem; display: block; }
+        
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            background-color: var(--accent-gold); color: var(--white);
+            padding: 16px 32px; font-size: 0.9rem; text-transform: uppercase;
+            letter-spacing: 1px; font-weight: 700; border: none; cursor: pointer;
+            transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(193, 165, 123, 0.3);
+        }
+        .btn:hover { background-color: var(--primary-dark); transform: translateY(-2px); }
+        .btn-outline { background-color: transparent; border: 2px solid var(--white); box-shadow: none; }
+        .btn-outline:hover { background-color: var(--white); color: var(--primary-dark); }
+
+        /* --- HEADER --- */
+        header { background: var(--white); padding: 1.2rem 5%; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 20px rgba(0,0,0,0.06); }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: var(--font-heading); font-size: 1.8rem; font-weight: 700; letter-spacing: 1px; display: flex; align-items: center; gap: 10px; }
+        .logo ion-icon { color: var(--accent-gold); }
+        .nav-links { display: flex; gap: 2.5rem; align-items: center; }
+        .nav-links a { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; color: var(--primary-dark); position: relative; }
+        .nav-links a::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -5px; left: 0; background-color: var(--accent-gold); transition: 0.3s; }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-btn { padding: 10px 24px !important; }
+        .hamburger { display: none; font-size: 2rem; cursor: pointer; color: var(--primary-dark); }
+
+        /* --- HERO --- */
+        .hero {
+            height: 92vh;
+            /* Placeholder for a professional salon image */
+            background: linear-gradient(rgba(44, 44, 44, 0.7), rgba(44, 44, 44, 0.5)), url('https://images.unsplash.com/photo-1633681926022-84c23e8cb246?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            display: flex; align-items: center; justify-content: center; text-align: center; color: var(--white); padding: 0 20px;
+        }
+        .hero-content { max-width: 800px; animation: fadeUp 1s ease-out; }
+        .hero p { font-size: 1.3rem; margin-bottom: 2.5rem; opacity: 0.9; font-weight: 300; }
+        .hero-btns { display: flex; gap: 1.5rem; justify-content: center; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- SECTIONS COMMON --- */
+        .section { padding: 7rem 5%; }
+        
+        /* --- ABOUT (Icons added) --- */
+        .about-intro { max-width: 700px; margin: 0 auto 4rem auto; text-align: center; font-size: 1.1rem; color: var(--text-grey); }
+        .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; }
+        .feature-card { background: var(--white); padding: 3rem 2rem; text-align: center; border: 1px solid #f0f0f0; transition: 0.4s; }
+        .feature-card:hover { border-color: var(--accent-gold); box-shadow: var(--shadow-subtle); transform: translateY(-5px); }
+        .feature-icon { font-size: 3.5rem; color: var(--accent-gold); margin-bottom: 1.5rem; display: block; }
+        .feature-card h3 { margin-bottom: 1rem; font-size: 1.3rem; }
+        .feature-card p { color: var(--text-grey); font-size: 0.95rem; }
+
+        /* --- SERVICES (Graphic polish) --- */
+        .services-section { background-color: var(--white); }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem; max-width: 1200px; margin: 0 auto; }
+        .service-card {
+            background: var(--bg-off-white); padding: 3rem; border-radius: 0;
+            transition: all 0.3s ease; border-left: 3px solid transparent; position: relative; overflow: hidden;
+        }
+        .service-card:hover { background: var(--white); box-shadow: var(--shadow-subtle); border-left-color: var(--accent-gold); }
+        .service-header { display: flex; align-items: center; gap: 15px; margin-bottom: 1.5rem; }
+        .service-header ion-icon { font-size: 2rem; color: var(--accent-gold); }
+        .service-card h3 { font-size: 1.4rem; margin: 0; }
+        .service-card p { color: var(--text-grey); margin-bottom: 2rem; }
+        .service-link { color: var(--primary-dark); font-weight: 700; font-size: 0.9rem; display: flex; align-items: center; gap: 5px; }
+        .service-link ion-icon { color: var(--accent-gold); transition: 0.3s; }
+        .service-link:hover ion-icon { transform: translateX(5px); }
+
+        /* --- CONTACT --- */
+        .contact-container { display: flex; gap: 5rem; max-width: 1100px; margin: 0 auto; align-items: center; }
+        .contact-info { flex: 1; }
+        .contact-item { display: flex; gap: 20px; margin-bottom: 2.5rem; }
+        .contact-icon { font-size: 1.8rem; color: var(--accent-gold); flex-shrink: 0; }
+        .contact-text strong { display: block; margin-bottom: 0.5rem; font-family: var(--font-heading); font-size: 1.1rem; }
+        .contact-text p { color: var(--text-grey); font-size: 0.95rem; }
+        .contact-cta-box {
+            flex: 1; background: var(--primary-dark); padding: 4rem; color: var(--white);
+            text-align: center; box-shadow: var(--shadow-subtle); position: relative;
+        }
+        .contact-cta-box h3 { color: var(--accent-gold); font-size: 2rem; margin-bottom: 1.5rem; }
+        .contact-cta-box p { margin-bottom: 2.5rem; opacity: 0.9; }
+
+        /* --- FOOTER --- */
+        footer { background: #222; color: #888; text-align: center; padding: 3rem 0; font-size: 0.9rem; }
+        footer ion-icon { color: var(--accent-gold); font-size: 1.2rem; margin-bottom: 1rem; }
+
+        /* =========================================
+           REALISTIC CHATBOT STYLES
+        ========================================= */
+        .chatbot-toggler {
+            position: fixed; bottom: 30px; right: 30px; height: 65px; width: 65px;
+            background: var(--accent-gold); border-radius: 50%; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 10px 25px rgba(193, 165, 123, 0.4); z-index: 2000; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .chatbot-toggler:hover { transform: scale(1.1); background: var(--primary-dark); }
+        .chatbot-toggler ion-icon { font-size: 32px; color: var(--white); }
+        
+        /* The attention-grabbing pulse */
+        .chat-pulse {
+            position: absolute; top: 0; right: 0; width: 18px; height: 18px;
+            background: #ff4757; border: 3px solid var(--white); border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255, 71, 87, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(255, 71, 87, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 71, 87, 0); } }
+
+        .chatbot-window {
+            position: fixed; bottom: 110px; right: 30px; width: 380px; background: var(--white);
+            border-radius: 16px; box-shadow: 0 15px 40px rgba(0,0,0,0.15); overflow: hidden;
+            opacity: 0; pointer-events: none; transform: translateY(20px); transition: all 0.4s ease; z-index: 1999;
+        }
+        .chatbot-window.active { opacity: 1; pointer-events: all; transform: translateY(0); }
+
+        .chat-header {
+            background: var(--primary-dark); color: var(--white); padding: 20px; display: flex; align-items: center; gap: 15px;
+        }
+        .chat-avatar { width: 45px; height: 45px; background: var(--accent-gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+        .chat-info h4 { font-size: 1.1rem; margin-bottom: 2px; }
+        .chat-status { font-size: 0.75rem; opacity: 0.8; display: flex; align-items: center; gap: 5px; }
+        .status-dot { width: 8px; height: 8px; background: #2ecc71; border-radius: 50%; }
+
+        .chat-body { padding: 25px 20px; background: #F4F7F6; height: 350px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; }
+        
+        .bot-msg { display: flex; gap: 10px; }
+        .bot-msg-content {
+            background: var(--white); padding: 12px 18px; border-radius: 18px 18px 18px 4px;
+            font-size: 0.95rem; max-width: 85%; box-shadow: 0 2px 5px rgba(0,0,0,0.03); color: var(--primary-dark);
+        }
+        
+        /* Realistic Typing Indicator */
+        .typing-indicator { display: none; gap: 5px; padding: 12px 18px; background: var(--white); border-radius: 18px 18px 18px 4px; width: fit-content; }
+        .typing-dot { width: 8px; height: 8px; background: #ccc; border-radius: 50%; animation: typing 1.4s infinite both; }
+        .typing-dot:nth-child(1) { animation-delay: 0s; } .typing-dot:nth-child(2) { animation-delay: 0.2s; } .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes typing { 0%, 80%, 100% { transform: scale(0.6); opacity: 0.6; } 40% { transform: scale(1); opacity: 1; } }
+
+        .chat-options { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+        .option-btn {
+            background: var(--white); border: 1px solid var(--accent-gold); color: var(--primary-dark);
+            padding: 8px 14px; border-radius: 20px; font-size: 0.85rem; cursor: pointer; transition: 0.2s; font-weight: 600;
+        }
+        .option-btn:hover { background: var(--accent-gold); color: var(--white); }
+        .chat-footer { padding: 15px; background: var(--white); text-align: center; font-size: 0.8rem; color: #aaa; border-top: 1px solid #eee; }
+
+        /* --- MOBILE --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.8rem; } h2 { font-size: 2rem; }
+            .nav-links { position: fixed; background: var(--white); top: 70px; left: 0; width: 100%; flex-direction: column; padding: 2rem 0; gap: 1.5rem; box-shadow: 0 10px 20px rgba(0,0,0,0.1); transform: translateY(-150%); transition: 0.4s; z-index: 999; }
+            .nav-links.active { transform: translateY(0); }
+            .hamburger { display: block; }
+            .hero-btns { flex-direction: column; } .btn { width: 100%; justify-content: center; }
+            .contact-container { flex-direction: column; gap: 3rem; }
+            .chatbot-window { width: 90%; right: 5%; bottom: 100px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">
+                <ion-icon name="sparkles-outline"></ion-icon> LUMIÈRE
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="https://wa.me/1234567890" class="btn nav-btn"><ion-icon name="logo-whatsapp"></ion-icon> Book Now</a></li>
+            </ul>
+            <div class="hamburger" onclick="toggleMenu()">
+                <ion-icon name="menu-outline"></ion-icon>
+            </div>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Defined By Elegance. <br>Crafted For You.</h1>
+            <p>Experience premium hairstyling and beauty treatments in an atmosphere designed for ultimate relaxation and expert care.</p>
+            <div class="hero-btns">
+                <a href="https://wa.me/1234567890" class="btn"><ion-icon name="logo-whatsapp"></ion-icon> Book Appointment</a>
+                <a href="#services" class="btn btn-outline">View Service Menu</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <span class="section-subtitle">Our Philosophy</span>
+        <h2>The Lumière Standard</h2>
+        <p class="about-intro">We believe that self-care should be simple, elegant, and stress-free. Our team combines modern techniques with premium products to ensure you leave feeling your absolute best.</p>
+        
+        <div class="about-grid">
+            <div class="feature-card">
+                <ion-icon name="diamond-outline" class="feature-icon"></ion-icon>
+                <h3>Expert Specialists</h3>
+                <p>Our stylists and therapists are internationally trained in the latest techniques.</p>
+            </div>
+            <div class="feature-card">
+                <ion-icon name="shield-checkmark-outline" class="feature-icon"></ion-icon>
+                <h3>Impeccable Hygiene</h3>
+                <p>We adhere to hospital-grade sanitation protocols for your complete safety.</p>
+            </div>
+            <div class="feature-card">
+                <ion-icon name="leaf-outline" class="feature-icon"></ion-icon>
+                <h3>Premium Products</h3>
+                <p>We exclusively use top-tier, skin-friendly brands for lasting results.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="section services-section">
+        <span class="section-subtitle">What We Offer</span>
+        <h2>Curated Services</h2>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-header">
+                    <ion-icon name="cut-outline"></ion-icon>
+                    <h3>Haircut & Styling</h3>
+                </div>
+                <p>Consultation-based precision cutting and modern styling for a look that suits your face shape and lifestyle.</p>
+                <a href="https://wa.me/1234567890?text=I'm%20interested%20in%20Haircut" class="service-link">Book on WhatsApp <ion-icon name="arrow-forward-outline"></ion-icon></a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-header">
+                    <ion-icon name="color-palette-outline"></ion-icon>
+                    <h3>Creative Coloring</h3>
+                </div>
+                <p>From natural root touch-ups to vibrant balayage, we use damage-free formulas to achieve your perfect shade.</p>
+                <a href="https://wa.me/1234567890?text=I'm%20interested%20in%20Coloring" class="service-link">Book on WhatsApp <ion-icon name="arrow-forward-outline"></ion-icon></a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-header">
+                    <ion-icon name="water-outline"></ion-icon>
+                    <h3>Facial & Skincare</h3>
+                </div>
+                <p>Restore your glow with our deep-cleansing and hydrating facials, tailored specifically to your skin type.</p>
+                <a href="https://wa.me/1234567890?text=I'm%20interested%20in%20Facials" class="service-link">Book on WhatsApp <ion-icon name="arrow-forward-outline"></ion-icon></a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-header">
+                    <ion-icon name="rose-outline"></ion-icon>
+                    <h3>Beauty Essentials</h3>
+                </div>
+                <p>Complete your look with our manicures, pedicures, and brow shaping services. Designed for precision.</p>
+                <a href="https://wa.me/1234567890?text=I'm%20interested%20in%20Beauty" class="service-link">Book on WhatsApp <ion-icon name="arrow-forward-outline"></ion-icon></a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section" style="background: var(--bg-off-white);">
+        <div class="contact-container">
+            <div class="contact-info">
+                <span class="section-subtitle" style="text-align: left; margin-bottom: 2rem;">Visit Us</span>
+                <h2 style="text-align: left; margin-bottom: 3rem;">Your Beauty Destination</h2>
+                
+                <div class="contact-item">
+                    <ion-icon name="time-outline" class="contact-icon"></ion-icon>
+                    <div class="contact-text">
+                        <strong>Opening Hours</strong>
+                        <p>Mon - Sat: 09:00 - 20:00<br>Sun: Closed</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <ion-icon name="location-outline" class="contact-icon"></ion-icon>
+                    <div class="contact-text">
+                        <strong>Location</strong>
+                        <p>Central District, London<br>(Exact map pin sent upon booking)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-cta-box">
+                <ion-icon name="calendar-outline" style="font-size: 3rem; color: var(--accent-gold); margin-bottom: 1rem;"></ion-icon>
+                <h3>Ready for a refresh?</h3>
+                <p>We manage all bookings personally via WhatsApp to ensure a quick response.</p>
+                <a href="https://wa.me/1234567890" class="btn" style="background-color: var(--white); color: var(--primary-dark);"><ion-icon name="logo-whatsapp"></ion-icon> Chat to Book</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <ion-icon name="sparkles-outline"></ion-icon>
+        <p>&copy; 2024 Lumière Salon. All rights reserved.</p>
+    </footer>
+
+    <div class="chatbot-toggler" onclick="toggleChat()">
+        <div class="chat-pulse"></div> <ion-icon name="chatbubbles" id="toggleIcon"></ion-icon>
+    </div>
+
+    <div class="chatbot-window" id="chatWindow">
+        <div class="chat-header">
+            <div class="chat-avatar"><ion-icon name="person"></ion-icon></div>
+            <div class="chat-info">
+                <h4>Lumière Concierge</h4>
+                <div class="chat-status"><div class="status-dot"></div> Active now</div>
+            </div>
+            <ion-icon name="close-outline" style="margin-left: auto; font-size: 1.5rem; cursor: pointer;" onclick="toggleChat()"></ion-icon>
+        </div>
+        
+        <div class="chat-body" id="chatBody">
+            <div class="bot-msg">
+                <div class="bot-msg-content">
+                    Hello! 👋 Welcome to Lumière. How can we help you today?
+                </div>
+            </div>
+            
+            <div class="bot-msg typing-indicator" id="typingLoader">
+                <div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>
+            </div>
+
+            </div>
+        
+        <div class="chat-footer" id="chatOptionsArea">
+            <div class="chat-options">
+                <button class="option-btn" onclick="handleOption('services')">What services do you offer?</button>
+                <button class="option-btn" onclick="handleOption('hours')">Opening hours?</button>
+                <button class="option-btn" onclick="handleOption('booking')">How do I book?</button>
+                <button class="option-btn" onclick="handleOption('location')">Where are you?</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        }
+
+        // --- REALISTIC CHATBOT LOGIC ---
+        const chatWindow = document.getElementById('chatWindow');
+        const chatBody = document.getElementById('chatBody');
+        const typingLoader = document.getElementById('typingLoader');
+        const toggleIcon = document.getElementById('toggleIcon');
+        let isChatOpen = false;
+
+        function toggleChat() {
+            isChatOpen = !isChatOpen;
+            chatWindow.classList.toggle('active');
+            toggleIcon.setAttribute('name', isChatOpen ? 'close-outline' : 'chatbubbles');
+            // Remove pulse once opened for the first time
+            const pulse = document.querySelector('.chat-pulse');
+            if(pulse) pulse.remove();
+        }
+
+        function handleOption(type) {
+            // 1. Show realistic typing indicator
+            typingLoader.style.display = 'flex';
+            chatBody.scrollTop = chatBody.scrollHeight; // Scroll to show loader
+
+            // 2. Delay response to simulate typing (1.5 seconds)
+            setTimeout(() => {
+                typingLoader.style.display = 'none';
+                let replyText = "";
+                let isBookingAction = false;
+
+                switch(type) {
+                    case 'services':
+                        replyText = "We offer premium Haircut & Styling, Creative Coloring, Skincare Facials, and Beauty Essentials.";
+                        break;
+                    case 'hours':
+                        replyText = "We are open Monday to Saturday, from 09:00 to 20:00.";
+                        break;
+                    case 'booking':
+                        replyText = "The fastest way to book is via WhatsApp! Click the button below to start a chat with our reception.";
+                        isBookingAction = true;
+                        break;
+                    case 'location':
+                        replyText = "We are in Central London. We send the exact location pin via WhatsApp when you book.";
+                        break;
+                }
+
+                // Append the actual message
+                appendBotMessage(replyText, isBookingAction);
+            }, 1500);
+        }
+
+        function appendBotMessage(text, addBookingBtn) {
+            const msgWrapper = document.createElement('div');
+            msgWrapper.className = 'bot-msg';
+            
+            let contentHtml = `<div class="bot-msg-content">${text}`;
+            
+            // If it's a booking request, add a specific button inside the chat bubble
+            if (addBookingBtn) {
+                contentHtml += `
+                <a href="https://wa.me/1234567890" class="btn" style="margin-top: 10px; padding: 8px 16px; font-size: 0.8rem; width: 100%; justify-content: center;">
+                    <ion-icon name="logo-whatsapp"></ion-icon> Start Booking Chat
+                </a>`;
+            }
+            contentHtml += `</div>`;
+            
+            msgWrapper.innerHTML = contentHtml;
+            // Insert before the typing loader
+            chatBody.insertBefore(msgWrapper, typingLoader);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+    </script>
+</body>
+</html>
